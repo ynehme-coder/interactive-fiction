@@ -5,3 +5,21 @@ generator client {
 datasource db {
     provider = "sqlite"
 }
+
+model Story {
+    id Int @id @default(autoincrement())
+    title String
+    description String 
+    published DateTime
+    startSceneId Int //IDK if i'll keep it
+    scenes Scene[]
+}
+model Scene {
+    id Int  @id @default(autoincrement())
+    title String
+    body String
+    isEnding Boolean
+    storyId Int
+    story Story @relation(fields: [storyId], references: [id])
+    // choices Choice[]
+}
