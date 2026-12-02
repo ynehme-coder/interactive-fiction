@@ -1,25 +1,54 @@
 generator client {
-    provider = "prisma-client-js"
+  provider = "prisma-client-js"
 }
 
 datasource db {
-    provider = "sqlite"
+  provider = "sqlite"
 }
 
 model Story {
-    id Int @id @default(autoincrement())
-    title String
-    description String 
-    published DateTime
-    startSceneId Int //IDK if i'll keep it
-    scenes Scene[]
+  id           Int           @id @default(autoincrement())
+  title        String
+  summary      String        @default("")
+  published    Boolean       @default(false)
+  startSceneId Int?
+  startScene   Scene?        @relation("StoryStart", fields: [startSceneId], references: [id], onDelete: SetNull)
+  scenes       Scene[]       @relation("StoryScenes")
+  playthroughs Playthrough[] @relation("PlaythroughStory")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 }
+
 model Scene {
-    id Int  @id @default(autoincrement())
-    title String
-    body String
-    isEnding Boolean
-    storyId Int
-    story Story @relation(fields: [storyId], references: [id])
-    // choices Choice[]
+  id           Int           @id @default(autoincrement())
+  storyId      Int
+  story        Story         @relation("StoryScenes", fields: [storyId], references: [id], onDelete: Cascade)
+  title        String
+  body         String
+  isEnding     Boolean       @default(false)
+  startOf      Story[]       @relation("StoryStart")
+  choicesFrom  Choice[]      @relation("ChoiceFrom")
+  choicesTo    Choice[]      @relation("ChoiceTo")
+  playthroughs Playthrough[] @relation("PlaythroughScene")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Choice {
+  id          Int    @id @default(autoincrement())
+  text        String
+  fromSceneId Int
+  fromScene   Scene  @relation("ChoiceFrom", fields: [fromSceneId], references: [id], onDelete: Cascade)
+  toSceneId   Int
+  toScene     Scene  @relation("ChoiceTo", fields: [toSceneId], references: [id], onDelete: Cascade)
+}
+
+model Playthrough {
+  id             Int      @id @default(autoincrement())
+  storyId        Int
+  story          Story    @relation("PlaythroughStory", fields: [storyId], references: [id], onDelete: Cascade)
+  currentSceneId Int
+  currentScene   Scene    @relation("PlaythroughScene", fields: [currentSceneId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 }
