@@ -10,4 +10,8 @@ router.get('/', (req, res) => {
     res.json(stories);
 });
 
+// router.post('/', (req,res)) => {
+//     const 
+// }
+
 export default router;
