@@ -85,7 +85,6 @@ router.patch('/:id', (req, res) => {
         return res.status(500).json({ error: 'Failed to update story.' });
     }
 });
-
 // Delete Story
 router.delete('/:id', (req, res) => {
     const id = Number.parseInt(req.params.id, 10);
