@@ -4,8 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interactive Fiction</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    <h1>Interactive Fiction</h1>
+    <site-header></site-header>
+
+    <main>
+        <header>
+            <h1>Story library</h1>
+            <p>Browse your interactive fiction stories.</p>
+            <a href="story-editor.html">Create a story</a>
+        </header>
+
+        <section aria-labelledby="story-search-heading">
+            <h2 id="story-search-heading">Find a story</h2>
+            <form role="search">
+                <label for="story-search">Search stories</label>
+                <input id="story-search" name="q" type="search">
+
+                <label for="publication-status">Publication status</label>
+                <select id="publication-status" name="published">
+                    <option value="">All stories</option>
+                    <option value="true">Published</option>
+                    <option value="false">Drafts</option>
+                </select>
+
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <section aria-labelledby="stories-heading">
+            <h2 id="stories-heading">Stories</h2>
+            
+            <p id="stories-status" role="status">No stories to show yet.</p>
+            <ul id="stories-list" aria-describedby="stories-status"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Interactive Fiction</p>
+    </footer>
+    <script type="module" src="./js/header.js"></script>
+    <script type="module" src="./js/pages/stories.js"></script>
+
 </body>
 </html>
