@@ -1,12 +1,10 @@
 // TODO: Implement each helper with fetch() and handle non-success responses.
 
-import { title } from "node:process";
-
 // TODO: GET /api/stories
 export async function listStories() {
     const response = await fetch("/api/stories");
 
-    if(!response.ok){
+    if (!response.ok) {
         throw new Error("Failed to fetch stories");
     }
 
@@ -61,15 +59,21 @@ export async function updateStory(storyId, updates) {
 // TODO: DELETE /api/stories/:id
 export async function deleteStory(storyId) {
     const response = await fetch(`/api/stories/${storyId}`, {
-    method: "DELETE"
+        method: "DELETE"
     });
+
+    if (!response.ok) {
+        throw new Error("Failed to delete story");
+    }
+
+    return response.status === 204 ? null : await response.json();
 }
 
 // TODO: GET /api/stories/:id/scenes
 export async function listScenes(storyId) {
-    const response = await fetch(`/api/scenes/${StoryId}`);
+    const response = await fetch(`/api/stories/${storyId}/scenes`);
 
-    if(!response.ok){
+    if (!response.ok) {
         throw new Error("Failed to fetch scenes");
     }
 
@@ -78,26 +82,58 @@ export async function listScenes(storyId) {
 
 // TODO: POST /api/stories/:id/scenes
 export async function createScene(storyId, sceneData) {
-    const response = await fetch("/api/stories", {
+    const response = await fetch(`/api/stories/${storyId}/scenes`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify(storyData)
+        body: JSON.stringify(sceneData)
     });
 
     if (!response.ok) {
-        throw new Error("Failed to create story");
+        throw new Error("Failed to create scene");
     }
 
     return await response.json();
 }
 
 // TODO: GET /api/scenes/:id
-export async function getScene(sceneId) {}
+export async function getScene(sceneId) {
+    const response = await fetch(`/api/scenes/${sceneId}`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch scene");
+    }
+
+    return await response.json();
+}
 
 // TODO: PATCH /api/scenes/:id
-export async function updateScene(sceneId, updates) {}
+export async function updateScene(sceneId, updates) {
+    const response = await fetch(`/api/scenes/${sceneId}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(updates)
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to update scene");
+    }
+
+    return await response.json();
+}
 
 // TODO: DELETE /api/scenes/:id
-export async function deleteScene(sceneId) {}
+export async function deleteScene(sceneId) {
+    const response = await fetch(`/api/scenes/${sceneId}`, {
+        method: "DELETE"
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to delete scene");
+    }
+
+    return response.status === 204 ? null : await response.json();
+}
