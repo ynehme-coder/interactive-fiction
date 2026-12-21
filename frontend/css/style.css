@@ -1,0 +1,10 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 48rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.state { padding: 0.5rem 0; }
+.state-loading { color: #555; }
+.state-error { color: #b00020; font-weight: 600; }
