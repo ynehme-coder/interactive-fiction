@@ -7,50 +7,75 @@
     --cream: #eee9c1;
     --ink: #3a230a;
     --paper: #fbf8e9;
-    --border: rgb(58 35 10 / 22%);
+    --turquoise: #5b9e9a;
+    --turquoise-dark: #286d69;
+    --border: rgb(58 35 10 / 16%);
+    --surface: #fffdf5;
 
     --font-body: "DM Sans", sans-serif;
     --font-display: "Bowlby One SC", Impact, sans-serif;
-
-    --content-width: 70rem;
-    --radius: 0.4rem;
+    --content-width: 72rem;
+    --page-gutter: clamp(1rem, 4vw, 3rem);
+    --radius: 0.75rem;
+    --shadow-soft: 0 1rem 2.5rem rgb(58 35 10 / 8%);
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
+html {
+    min-width: 20rem;
+    scroll-behavior: smooth;
+}
+
 body {
+    display: flex;
     min-height: 100vh;
+    flex-direction: column;
     margin: 0;
-    background: var(--paper);
+    background:
+        radial-gradient(ellipse at 92% 18%, rgb(91 158 154 / 10%), transparent 26rem),
+        var(--paper);
     color: var(--ink);
     font-family: var(--font-body);
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
 }
 
 main,
 footer {
-    width: min(var(--content-width), calc(100% - 2.5rem));
+    width: min(var(--content-width), calc(100% - 2 * var(--page-gutter)));
     margin-inline: auto;
 }
 
 main {
-    padding-block: clamp(2rem, 6vw, 5rem);
+    flex: 1;
+    padding-block: clamp(2.5rem, 7vw, 6rem);
 }
 
 main > header {
-    margin-bottom: 3rem;
-    padding: clamp(1.5rem, 5vw, 3.5rem);
-    background: var(--cream);
-    border-left: 0.6rem solid var(--rust);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+    padding: clamp(1.5rem, 5vw, 4rem);
+    border: 1px solid rgb(58 35 10 / 8%);
+    border-left: clamp(0.35rem, 1vw, 0.65rem) solid var(--turquoise);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background:
+        linear-gradient(115deg, rgb(238 233 193 / 96%), rgb(238 233 193 / 75%)),
+        var(--cream);
+    box-shadow: var(--shadow-soft);
 }
 
 h1,
 h2,
 h3 {
     color: var(--ink);
-    line-height: 1.1;
+    line-height: 1.12;
 }
 
 h1,
@@ -60,28 +85,41 @@ h2 {
 }
 
 h1 {
-    max-width: 14ch;
+    max-width: 16ch;
     margin: 0 0 1rem;
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    letter-spacing: -0.04em;
+    font-size: clamp(2.35rem, 7vw, 5rem);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
 }
 
 h2 {
-    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    margin: 0 0 1rem;
+    font-size: clamp(1.55rem, 3.5vw, 2.25rem);
+    text-wrap: balance;
+}
+
+h3 {
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
 }
 
 p {
     max-width: 65ch;
 }
 
+main > header p {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
 a {
-    color: var(--rust);
+    color: var(--turquoise-dark);
     font-weight: 700;
     text-underline-offset: 0.2em;
+    text-decoration-thickness: 0.08em;
 }
 
 a:hover {
-    color: var(--ink);
+    color: var(--rust);
 }
 
 button,
@@ -94,39 +132,69 @@ textarea {
 button,
 .button,
 main > header a {
-    display: inline-block;
-    padding: 0.7rem 1rem;
+    display: inline-flex;
+    min-height: 2.9rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.15rem;
     border: 2px solid var(--ink);
     border-radius: var(--radius);
     background: var(--ink);
     color: var(--paper);
     font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
 button:hover,
 .button:hover,
 main > header a:hover {
-    background: var(--rust);
+    transform: translateY(-1px);
+    border-color: var(--turquoise-dark);
+    background: var(--turquoise-dark);
     color: white;
 }
 
 section {
-    margin-block: 2.5rem;
+    margin-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+section > h2 {
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid rgb(91 158 154 / 38%);
 }
 
 form {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     align-items: end;
-    gap: 1rem;
-    max-width: 52rem;
+    gap: 0.65rem 1rem;
+    max-width: 58rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 0.5rem 1.5rem rgb(58 35 10 / 5%);
 }
+
+form[role="search"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+
+form[role="search"] label[for="story-search"] { grid-area: 1 / 1; }
+form[role="search"] #story-search { grid-area: 2 / 1; }
+form[role="search"] label[for="publication-status"] { grid-area: 1 / 2; }
+form[role="search"] #publication-status { grid-area: 2 / 2; }
+form[role="search"] button { grid-area: 2 / 3; }
 
 label {
     display: block;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.25rem;
+    color: var(--ink);
+    font-size: 0.92rem;
     font-weight: 700;
 }
 
@@ -134,12 +202,23 @@ input,
 select,
 textarea {
     width: 100%;
-    min-height: 2.8rem;
-    padding: 0.65rem 0.75rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    min-width: 0;
+    min-height: 2.9rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid rgb(58 35 10 / 23%);
+    border-radius: calc(var(--radius) - 0.2rem);
     background: white;
     color: var(--ink);
+}
+
+textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #776b5a;
 }
 
 input:focus,
@@ -147,23 +226,27 @@ select:focus,
 textarea:focus,
 button:focus-visible,
 a:focus-visible {
-    outline: 3px solid var(--sage);
+    outline: 3px solid var(--turquoise);
     outline-offset: 3px;
 }
 
 #stories-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: clamp(1rem, 2.5vw, 1.5rem);
     padding: 0;
     list-style: none;
 }
 
 #stories-list > li {
-    padding: 1.25rem;
+    min-width: 0;
+    padding: clamp(1.1rem, 2.5vw, 1.5rem);
     border: 1px solid var(--border);
-    border-top: 0.35rem solid var(--sage);
-    background: white;
+    border-top: 0.3rem solid var(--turquoise);
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--surface);
+    box-shadow: 0 0.5rem 1.5rem rgb(58 35 10 / 5%);
+    overflow-wrap: anywhere;
 }
 
 .state {
@@ -171,7 +254,7 @@ a:focus-visible {
 }
 
 .state-loading {
-    color: var(--sage);
+    color: var(--turquoise-dark);
 }
 
 .state-error {
@@ -180,24 +263,52 @@ a:focus-visible {
 }
 
 footer {
-    padding-block: 1.5rem;
+    padding-block: 1.25rem;
     border-top: 1px solid var(--border);
+    color: #67553f;
+    font-size: 0.9rem;
 }
 
-/* The host can be styled here; shadow-DOM contents need matching styles in header.js. */
+footer p {
+    margin-block: 0;
+}
+
 site-header {
     display: block;
     --header-background: var(--ink);
     --header-foreground: var(--paper);
+    --header-accent: var(--turquoise);
+    --header-content-width: var(--content-width);
+    --header-gutter: var(--page-gutter);
 }
 
-@media (max-width: 36rem) {
-    main,
-    footer {
-        width: min(100% - 1.25rem, var(--content-width));
+@media (max-width: 42rem) {
+    main {
+        padding-block: 2rem 3rem;
     }
 
     main > header {
-        border-left-width: 0.35rem;
+        margin-bottom: 2.5rem;
+    }
+
+    form[role="search"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    form[role="search"] label[for="story-search"] { grid-area: 1 / 1; }
+    form[role="search"] #story-search { grid-area: 2 / 1; }
+    form[role="search"] label[for="publication-status"] { grid-area: 3 / 1; }
+    form[role="search"] #publication-status { grid-area: 4 / 1; }
+    form[role="search"] button { grid-area: 5 / 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
