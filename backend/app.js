@@ -1,6 +1,8 @@
 import express from "express";
 import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import storiesRouter from "./routes/stories.js";
+import scenesRouter from "./routes/scene.js";
 
 const app = express();
 
@@ -11,6 +13,9 @@ app.use(express.static("frontend"));
 app.get("/api/health", (req, res) => {
     res.json({ status : "ok" });
 })
+
+app.use("/api/stories", storiesRouter);
+app.use("/api", scenesRouter);
 
 // import { parseId } from "./utils/parseId.js";
 // app.get("/api/_test/:id", (req, res) => res.json({ id: parseId(req.params.id) }));
