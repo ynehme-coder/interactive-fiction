@@ -4,8 +4,10 @@
   "description": "Interactive Fiction project for Web Programming 2",
   "main": "index.js",
   "scripts": {
-    "start": "node backend/server.js"
-  },
+  "start": "node backend/server.js",
+  "setup": "prisma generate && prisma migrate deploy && node backend/seed.js",
+  "seed": "node backend/seed.js"
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ynehme-coder/interactive-fiction.git"
