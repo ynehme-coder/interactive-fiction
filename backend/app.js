@@ -3,6 +3,7 @@ import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import storiesRouter from "./routes/stories.js";
 import scenesRouter from "./routes/scene.js";
+import choicesRouter from "./routes/choices.js";
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/stories", storiesRouter);
 app.use("/api", scenesRouter);
+app.use("/api", choicesRouter);
 
 // import { parseId } from "./utils/parseId.js";
 // app.get("/api/_test/:id", (req, res) => res.json({ id: parseId(req.params.id) }));
