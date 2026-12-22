@@ -312,3 +312,7 @@ site-header {
         animation-iteration-count: 1 !important;
     }
 }
+
+[hidden] { display: none !important; }
+textarea { min-height: 8rem; }
+section { margin-top: 2rem; }
