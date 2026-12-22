@@ -10,9 +10,40 @@
     <site-header></site-header>
 
     <main>
-        <h1>Scene</h1>
+        <p><a id="back-link" href="index.html">Back to stories</a></p>
+        <h1 id="page-title">Scene</h1>
+        <div id="scene-status" role="status"></div>
+
+        <form id="scene-form" hidden>
+            <p>
+                <label for="title">Title</label><br>
+                <input id="title" name="title" required maxlength="100">
+            </p>
+            <p>
+                <label for="body">Scene text</label><br>
+                <textarea id="body" name="body" required maxlength="5000"></textarea>
+            </p>
+            <p>
+                <label><input type="checkbox" name="isEnding"> This scene is an ending</label>
+            </p>
+            <button type="submit" id="save-button">Save changes</button>
+        </form>
+        <div id="form-message" aria-live="polite"></div>
+
+        <section id="choices-section" aria-labelledby="choices-heading" hidden>
+            <h2 id="choices-heading">Choices leaving this scene</h2>
+            <ul id="choices"></ul>
+            <p id="choices-hint"></p>
+        </section>
+
+        <section id="delete-section" aria-labelledby="delete-heading" hidden>
+            <h2 id="delete-heading">Delete</h2>
+            <button type="button" id="delete-button">Delete this scene</button>
+            <div id="delete-message" aria-live="polite"></div>
+        </section>
     </main>
 
     <script type="module" src="./js/header.js"></script>
+    <script type="module" src="./js/pages/scene.js"></script>
 </body>
 </html>
