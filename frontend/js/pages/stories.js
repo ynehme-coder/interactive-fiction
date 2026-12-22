@@ -1,75 +1,4 @@
-// TODO: Implement each helper with fetch() and handle non-success responses.
-
-// TODO: GET /api/stories
-export async function listStories() {
-    const response = await fetch("/api/stories");
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch stories");
-    }
-
-    return await response.json();
-}
-
-// TODO: POST /api/stories
-export async function createStory(storyData) {
-    const response = await fetch("/api/stories", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(storyData)
-    });
-
-    if (!response.ok) {
-        throw new Error("Failed to create story");
-    }
-
-    return await response.json();
-}
-
-// TODO: GET /api/stories/:id
-export async function getStory(storyId) {
-    const response = await fetch(`/api/stories/${storyId}`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch story");
-    }
-
-    return await response.json();
-}
-
-// TODO: PATCH /api/stories/:id
-export async function updateStory(storyId, updates) {
-    const response = await fetch(`/api/stories/${storyId}`, {
-        method: "PATCH",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(updates)
-    });
-
-    if (!response.ok) {
-        throw new Error("Failed to update story");
-    }
-
-    return await response.json();
-}
-
-// TODO: DELETE /api/stories/:id
-export async function deleteStory(storyId) {
-    const response = await fetch(`/api/stories/${storyId}`, {
-        method: "DELETE"
-    });
-
-    if (!response.ok) {
-        throw new Error("Failed to delete story");
-    }
-
-    return response.status === 204 ? null : await response.json();
-}
-
-const API_URL = "/api/stories";
+import { listStories } from "../storyApi.js";
 
 const form = document.querySelector('form[role="search"]');
 const searchInput = document.querySelector("#story-search");
@@ -77,74 +6,54 @@ const statusSelect = document.querySelector("#publication-status");
 const storiesList = document.querySelector("#stories-list");
 const storiesStatus = document.querySelector("#stories-status");
 
-let stories = [];
+function buildStory(story) {
+  const item = document.createElement("li");
 
-function isPublished(story) {
-    return Boolean(story.published ?? story.isPublished);
+  const title = document.createElement("h3");
+  title.textContent = story.title;
+
+  const summary = document.createElement("p");
+  summary.textContent = story.summary || "No summary yet.";
+
+  const badge = document.createElement("span");
+  badge.textContent = story.published ? "Published" : "Draft";
+
+  const play = document.createElement("a");
+  play.href = `play.html?storyId=${story.id}`;
+  play.textContent = "Play";
+
+  const edit = document.createElement("a");
+  edit.href = `story-editor.html?id=${story.id}`;
+  edit.textContent = "Edit";
+
+  item.append(title, summary, badge, " ", play, " · ", edit);
+  return item;
 }
 
-function renderStories() {
-    const query = searchInput.value.trim().toLowerCase();
-    const publicationStatus = statusSelect.value;
+async function loadStories() {
+  storiesList.replaceChildren();
+  storiesStatus.textContent = "Loading stories…"; // state 1: in flight
 
-    const filteredStories = stories.filter((story) => {
-        const title = String(story.title ?? story.name ?? "").toLowerCase();
-        const description = String(story.description ?? "").toLowerCase();
-        const matchesText = title.includes(query) || description.includes(query);
-        const matchesStatus =
-            publicationStatus === "" ||
-            String(isPublished(story)) === publicationStatus;
+  const params = {};
+  if (searchInput.value.trim()) params.q = searchInput.value.trim();
+  if (statusSelect.value) params.published = statusSelect.value;
 
-        return matchesText && matchesStatus;
-    });
-
-    storiesList.replaceChildren();
-
-    for (const story of filteredStories) {
-        const item = document.createElement("li");
-        const title = document.createElement("h3");
-        const description = document.createElement("p");
-        const badge = document.createElement("span");
-
-        title.textContent = story.title ?? story.name ?? "Untitled story";
-        description.textContent = story.description ?? "No description yet.";
-        badge.textContent = isPublished(story) ? "Published" : "Draft";
-
-        item.append(title, description, badge);
-        storiesList.append(item);
-    }
-
-    storiesStatus.textContent = filteredStories.length
-        ? `Showing ${filteredStories.length} of ${stories.length} stories.`
-        : "No stories match your search.";
+  try {
+    const result = await listStories(params);
+    storiesList.replaceChildren(...result.data.map(buildStory));
+    storiesStatus.textContent = result.data.length
+      ? `Showing ${result.data.length} of ${result.total} stories.` // state 2: result
+      : "No stories match your search.";
+  } catch (error) {
+    console.error(error);
+    storiesStatus.textContent = `Could not load stories: ${error.message}`; // state 3: failure
+  }
 }
 
 form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    renderStories();
+  event.preventDefault();
+  loadStories();
 });
-
-searchInput.addEventListener("input", renderStories);
-statusSelect.addEventListener("change", renderStories);
-
-async function loadStories() {
-    storiesStatus.textContent = "Loading stories…";
-
-    try {
-        const response = await fetch(API_URL);
-
-        if (!response.ok) {
-            throw new Error(`Request failed (${response.status})`);
-        }
-
-        const data = await response.json();
-        stories = Array.isArray(data) ? data : data.stories ?? [];
-        renderStories();
-    } catch (error) {
-        console.error("Could not load stories:", error);
-        storiesStatus.textContent =
-            "Could not load stories. Check that the API is running.";
-    }
-}
+statusSelect.addEventListener("change", loadStories);
 
 loadStories();
