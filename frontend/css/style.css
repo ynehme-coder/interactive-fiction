@@ -65,10 +65,10 @@ main > header {
     overflow: hidden;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 1.5rem 2.5rem;
-    margin-bottom: clamp(2rem, 5vw, 3.5rem);
-    padding: clamp(1.5rem, 4.5vw, 3.25rem);
+    align-items: center;
+    gap: 1rem 2.5rem;
+    margin-bottom: clamp(1.75rem, 4vw, 3rem);
+    padding: clamp(1.25rem, 3.5vw, 2.25rem) clamp(1.25rem, 4vw, 3rem);
     border: 1px solid rgb(58 35 10 / 8%);
     border-left: clamp(0.35rem, 1vw, 0.65rem) solid var(--turquoise);
     border-radius: 0 var(--radius) var(--radius) 0;
@@ -78,9 +78,22 @@ main > header {
     box-shadow: var(--shadow-soft);
 }
 
-main > header h1,
-main > header p {
+main > header .section-kicker,
+main > header h1 {
     grid-column: 1;
+}
+
+main > header .section-kicker {
+    margin: 0 0 -0.25rem;
+    color: var(--turquoise-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+main > header h1 {
+    margin: 0;
 }
 
 main > header a {
@@ -105,7 +118,7 @@ h2 {
 h1 {
     max-width: 16ch;
     margin: 0 0 0.75rem;
-    font-size: clamp(2.25rem, 6vw, 4.75rem);
+    font-size: clamp(2.25rem, 5vw, 4rem);
     letter-spacing: 0;
     text-wrap: balance;
 }
@@ -180,13 +193,74 @@ main > header a:hover {
 }
 
 section {
-    margin-block: clamp(2rem, 5vw, 3.5rem);
+    margin-block: 0;
 }
 
-section > h2 {
+.story-results {
+    padding: 0;
+}
+
+.results-heading {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.7fr) minmax(22rem, 1.6fr) auto;
+    align-items: end;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--border);
+    border-left: 0.35rem solid var(--turquoise);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--surface);
+    box-shadow: var(--shadow-control);
+}
+
+.results-title {
+    min-width: 0;
+}
+
+.results-title .section-kicker {
+    margin: 0 0 0.25rem;
+    color: var(--turquoise-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.results-title h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+.create-story-action {
+    display: inline-flex;
+    min-height: 2.9rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.72rem 1.2rem;
+    border: 2px solid var(--ink);
+    border-radius: calc(var(--radius) - 0.15rem);
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: var(--shadow-control);
+}
+
+.create-story-action:hover {
+    border-color: var(--turquoise-dark);
+    background: var(--turquoise-dark);
+    color: white;
+}
+
+#stories-status {
+    margin: 0 0 1rem;
+    color: #67553f;
+    font-size: 0.92rem;
+}
+
+.library-tools > h2 {
     margin-bottom: 1.25rem;
-    padding-bottom: 0.65rem;
-    border-bottom: 1px solid rgb(91 158 154 / 38%);
 }
 
 form {
@@ -204,6 +278,15 @@ form {
 
 form[role="search"] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+
+.story-search {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 form[role="search"] label[for="story-search"] { grid-area: 1 / 1; }
@@ -401,8 +484,8 @@ site-header {
         margin-bottom: 2rem;
     }
 
+    main > header .section-kicker,
     main > header h1,
-    main > header p,
     main > header a {
         grid-column: 1;
     }
@@ -421,6 +504,26 @@ site-header {
     form[role="search"] label[for="publication-status"] { grid-area: 3 / 1; }
     form[role="search"] #publication-status { grid-area: 4 / 1; }
     form[role="search"] button { grid-area: 5 / 1; }
+
+    .results-heading {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 1rem;
+    }
+
+    .story-search {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .story-search label[for="story-search"] { grid-area: 1 / 1; }
+    .story-search #story-search { grid-area: 2 / 1; }
+    .story-search label[for="publication-status"] { grid-area: 3 / 1; }
+    .story-search #publication-status { grid-area: 4 / 1; }
+    .story-search button { grid-area: 5 / 1; }
+
+    .create-story-action {
+        justify-self: start;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
