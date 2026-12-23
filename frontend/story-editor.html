@@ -9,68 +9,72 @@
 <body>
 	<site-header></site-header>
 
-	<main>
+	<main class="editor">
+		<p class="crumb"><a href="index.html">Back to stories</a></p>
 		<h1 id="page-title">Create a story</h1>
 		<div id="editor-status" role="status"></div>
 
-		<form id="story-form">
-			<p>
-				<label for="title">Title</label><br>
-				<input id="title" name="title" required maxlength="100">
-			</p>
-			<p>
-				<label for="summary">Summary</label><br>
-				<textarea id="summary" name="summary" maxlength="500"></textarea>
-			</p>
-			<button type="submit" id="save-button">Create story</button>
-		</form>
-		<div id="form-message" aria-live="polite"></div>
-
-		<div id="edit-only" hidden>
-			<section aria-labelledby="start-heading">
-				<h2 id="start-heading">Start scene</h2>
-				<form id="start-form">
-					<label for="start-scene">Scene where players begin</label>
-					<select id="start-scene" name="startSceneId"></select>
-					<button type="submit">Set start scene</button>
+		<div class="workspace">
+			<div class="details">
+				<form id="story-form">
+					<h2>Story details</h2>
+					<p>
+						<label for="title">Title</label>
+						<input id="title" name="title" required maxlength="100" placeholder="Name your adventure">
+					</p>
+					<p>
+						<label for="summary">Summary</label>
+						<textarea id="summary" name="summary" maxlength="500" placeholder="What is it about?"></textarea>
+					</p>
+					<button type="submit" id="save-button">Create story</button>
 				</form>
-				<div id="start-message" aria-live="polite"></div>
-			</section>
+				<div id="form-message" aria-live="polite"></div>
+			</div>
 
-			<section aria-labelledby="scenes-heading">
-				<h2 id="scenes-heading">Scenes</h2>
-				<ul id="scene-list"></ul>
+			<div id="edit-only" hidden>
+				<section class="publish-bar" aria-label="Publish">
+					<p id="publish-state"></p>
+					<button type="button" id="publish-button">Publish story</button>
+					<div id="publish-message" aria-live="polite"></div>
+				</section>
 
-				<h3>Add a scene</h3>
-				<form id="scene-form">
-					<p>
-						<label for="scene-title">Scene title</label><br>
-						<input id="scene-title" name="title" required maxlength="100">
-					</p>
-					<p>
-						<label for="scene-body">Scene text</label><br>
-						<textarea id="scene-body" name="body" required maxlength="5000"></textarea>
-					</p>
-					<p>
-						<label><input type="checkbox" name="isEnding"> This scene is an ending</label>
-					</p>
-					<button type="submit">Add scene</button>
-				</form>
-				<div id="scene-message" aria-live="polite"></div>
-			</section>
+				<section aria-labelledby="start-heading">
+					<h2 id="start-heading">Start scene</h2>
+					<form id="start-form">
+						<label for="start-scene">Scene where players begin</label>
+						<select id="start-scene" name="startSceneId"></select>
+						<button type="submit">Set start scene</button>
+					</form>
+					<div id="start-message" aria-live="polite"></div>
+				</section>
 
-			<section aria-labelledby="publish-heading">
-				<h2 id="publish-heading">Publish</h2>
-				<p id="publish-state"></p>
-				<button type="button" id="publish-button">Publish story</button>
-				<div id="publish-message" aria-live="polite"></div>
-			</section>
+				<section aria-labelledby="scenes-heading">
+					<h2 id="scenes-heading">Scenes</h2>
+					<ul id="scene-list"></ul>
 
-			<section aria-labelledby="delete-heading">
-				<h2 id="delete-heading">Delete</h2>
-				<button type="button" id="delete-button">Delete this story</button>
-				<div id="delete-message" aria-live="polite"></div>
-			</section>
+					<details>
+						<summary>+ Add scene</summary>
+						<form id="scene-form">
+							<p>
+								<label for="scene-title">Scene title</label>
+								<input id="scene-title" name="title" required maxlength="100">
+							</p>
+							<p>
+								<label for="scene-body">Scene text</label>
+								<textarea id="scene-body" name="body" required maxlength="5000" placeholder="Once upon a time…"></textarea>
+							</p>
+							<p><label><input type="checkbox" name="isEnding"> This scene is an ending</label></p>
+							<button type="submit">Add scene</button>
+						</form>
+					</details>
+					<div id="scene-message" aria-live="polite"></div>
+				</section>
+
+				<section class="danger" aria-label="Delete story">
+					<button type="button" id="delete-button">Delete this story</button>
+					<div id="delete-message" aria-live="polite"></div>
+				</section>
+			</div>
 		</div>
 	</main>
 
