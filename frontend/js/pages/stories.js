@@ -16,17 +16,24 @@ function buildStory(story) {
   summary.textContent = story.summary || "No summary yet.";
 
   const badge = document.createElement("span");
+  badge.className = story.published ? "story-status is-published" : "story-status is-draft";
   badge.textContent = story.published ? "Published" : "Draft";
 
+  const actions = document.createElement("div");
+  actions.className = "story-actions";
+
   const play = document.createElement("a");
+  play.className = "story-action play-action";
   play.href = `play.html?storyId=${story.id}`;
   play.textContent = "Play";
 
   const edit = document.createElement("a");
+  edit.className = "story-action edit-action";
   edit.href = `story-editor.html?id=${story.id}`;
   edit.textContent = "Edit";
 
-  item.append(title, summary, badge, " ", play, " · ", edit);
+  actions.append(play, edit);
+  item.append(title, summary, badge, actions);
   return item;
 }
 

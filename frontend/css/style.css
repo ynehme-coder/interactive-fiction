@@ -290,15 +290,13 @@ a:focus-visible {
     margin: 0;
 }
 
-#stories-list > li a {
-    margin-top: auto;
-}
 /* Story status labels */
-#stories-list > li > span {
+#stories-list > li > .story-status {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: 1.8rem;
-    padding: 0.25rem 0.65rem;
+    padding: 0.25rem 0.7rem;
     border: 1px solid transparent;
     border-radius: 999px;
     font-size: 0.78rem;
@@ -307,47 +305,53 @@ a:focus-visible {
     text-transform: uppercase;
 }
 
-/* Published */
-#stories-list > li > span[data-status="published"] {
+#stories-list > li > .story-status.is-published {
     border-color: rgb(40 109 105 / 30%);
     background: rgb(91 158 154 / 18%);
     color: var(--turquoise-dark);
 }
 
-/* Draft */
-#stories-list > li > span[data-status="draft"] {
+#stories-list > li > .story-status.is-draft {
     border-color: rgb(164 83 12 / 24%);
     background: var(--cream);
     color: var(--rust);
 }
 
-/* Story card action buttons */
-#stories-list > li a {
+.story-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 0.35rem;
+}
+
+#stories-list > li .story-action {
     display: inline-flex;
     min-height: 2.6rem;
     align-items: center;
     justify-content: center;
-    margin-top: 0.35rem;
-    padding: 0.55rem 0.9rem;
+    margin: 0;
+    padding: 0.55rem 0.95rem;
     border: 2px solid var(--ink);
     border-radius: calc(var(--radius) - 0.25rem);
+    font-size: 0.92rem;
     text-decoration: none;
     box-shadow: var(--shadow-control);
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-#stories-list > li a[href*="play.html"] {
+#stories-list > li .play-action {
     background: var(--ink);
     color: var(--paper);
 }
 
-#stories-list > li a[href*="story-editor"] {
-    margin-left: 0.5rem;
+#stories-list > li .edit-action {
     background: transparent;
     color: var(--ink);
 }
 
-#stories-list > li a[href*="play.html"]:hover,
-#stories-list > li a[href*="story-editor"]:hover {
+#stories-list > li .story-action:hover {
     transform: translateY(-2px);
     border-color: var(--turquoise-dark);
     background: var(--turquoise-dark);
