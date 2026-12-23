@@ -285,3 +285,25 @@ details[open] summary { margin-bottom: 1rem; background: var(--ink); }
     .workspace { grid-template-columns: minmax(0, 1fr); }
     .editor #start-form { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Scene editor ---------- */
+.scene-page .workspace { grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 1fr); }
+.scene-page #scene-form { background: var(--page); box-shadow: 6px 6px 0 var(--ink); }
+.scene-page #body { min-height: 22rem; }
+.editor.scene-page #choices-section { margin: 0 0 1.5rem; padding: 1.25rem; border: var(--line); border-radius: var(--wonky); background: var(--sage); box-shadow: 6px 6px 0 var(--ink); }
+.scene-page #choices { margin: 0.75rem 0; }
+.editor.scene-page #delete-section { margin: 0; padding: 0; border: 0; }
+#choice-form { display: block; padding: 1rem; }
+#choice-form fieldset { display: grid; gap: 0.5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+#choice-form legend { font: 400 1.2rem var(--font-display); margin-bottom: 0.5rem; }
+
+/* ---------- Playthrough ---------- */
+.play-page { text-align: center; }
+.play-page h1 { max-width: none; }
+#play-scene { max-width: 44rem; margin-inline: auto; padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--page); border: var(--line); border-radius: var(--wonky); box-shadow: 6px 6px 0 var(--ink); }
+#play-body { margin-inline: auto; text-align: left; white-space: pre-wrap; font-size: 1.1rem; }
+#play-choices { display: grid; gap: 0.9rem; margin-block: 1.5rem; }
+
+@media (max-width: 52rem) {
+    .scene-page .workspace { grid-template-columns: minmax(0, 1fr); }
+}
