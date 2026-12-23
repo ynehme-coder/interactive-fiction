@@ -57,7 +57,7 @@ footer {
 main {
     flex: 1;
     width: min(var(--content-width), calc(100% - 2 * var(--page-gutter)));
-    padding-block: clamp(2rem, 5vw, 4.5rem);
+    padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 main > header {
@@ -202,16 +202,15 @@ section {
 
 .results-heading {
     display: grid;
-    grid-template-columns: minmax(12rem, 0.7fr) minmax(22rem, 1.6fr) auto;
+    grid-template-columns: minmax(10rem, 0.55fr) minmax(21rem, 1.45fr) 3rem;
     align-items: end;
-    gap: clamp(1rem, 2.5vw, 2rem);
+    gap: clamp(1rem, 2vw, 1.5rem);
     margin-bottom: clamp(1.25rem, 3vw, 2rem);
-    padding: clamp(1rem, 2.5vw, 1.5rem);
+    padding: 1.1rem 1.25rem;
     border: 1px solid var(--border);
-    border-left: 0.35rem solid var(--turquoise);
-    border-radius: 0 var(--radius) var(--radius) 0;
+    border-radius: var(--radius);
     background: var(--surface);
-    box-shadow: var(--shadow-control);
+    box-shadow: 0 0.25rem 1rem rgb(58 35 10 / 5%);
 }
 
 .results-title {
@@ -233,18 +232,27 @@ section {
 }
 
 .create-story-action {
+    width: 3rem;
+    height: 3rem;
     display: inline-flex;
-    min-height: 2.9rem;
     align-items: center;
     justify-content: center;
-    padding: 0.72rem 1.2rem;
-    border: 2px solid var(--ink);
-    border-radius: calc(var(--radius) - 0.15rem);
+    align-self: end;
+    padding: 0;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
     background: var(--ink);
     color: var(--paper);
+    font-family: var(--font-body);
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1;
     text-decoration: none;
-    white-space: nowrap;
-    box-shadow: var(--shadow-control);
+    box-shadow: 0 0.35rem 0.8rem rgb(58 35 10 / 10%);
+}
+
+.create-story-action span {
+    transform: translateY(-0.04em);
 }
 
 .create-story-action:hover {
@@ -277,7 +285,9 @@ form {
 }
 
 form[role="search"] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(10rem, 1fr) minmax(9rem, 0.65fr) auto;
+    align-items: center;
+    gap: 0.65rem;
 }
 
 .story-search {
@@ -293,14 +303,21 @@ form[role="search"] label[for="story-search"] { grid-area: 1 / 1; }
 form[role="search"] #story-search { grid-area: 2 / 1; }
 form[role="search"] label[for="publication-status"] { grid-area: 1 / 2; }
 form[role="search"] #publication-status { grid-area: 2 / 2; }
-form[role="search"] button { grid-area: 2 / 3; }
+form[role="search"] button {
+    grid-area: 2 / 3;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-width: 1px;
+    border-radius: calc(var(--radius) - 0.35rem);
+}
 
 label {
     display: block;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.2rem;
     color: var(--ink);
-    font-size: 0.92rem;
+    font-size: 0.78rem;
     font-weight: 700;
+    letter-spacing: 0;
 }
 
 input,
@@ -308,10 +325,10 @@ select,
 textarea {
     width: 100%;
     min-width: 0;
-    min-height: 2.9rem;
-    padding: 0.7rem 0.85rem;
-    border: 1px solid rgb(58 35 10 / 23%);
-    border-radius: calc(var(--radius) - 0.25rem);
+    height: 2.75rem;
+    padding: 0.62rem 0.78rem;
+    border: 1px solid rgb(58 35 10 / 18%);
+    border-radius: calc(var(--radius) - 0.35rem);
     background: white;
     color: var(--ink);
     transition: border-color 160ms ease, box-shadow 160ms ease;
@@ -515,6 +532,10 @@ site-header {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .story-search button {
+        width: 100%;
+    }
+
     .story-search label[for="story-search"] { grid-area: 1 / 1; }
     .story-search #story-search { grid-area: 2 / 1; }
     .story-search label[for="publication-status"] { grid-area: 3 / 1; }
@@ -522,7 +543,10 @@ site-header {
     .story-search button { grid-area: 5 / 1; }
 
     .create-story-action {
+        width: 3rem;
+        height: 3rem;
         justify-self: start;
+        border-radius: 50%;
     }
 }
 
