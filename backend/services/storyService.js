@@ -20,11 +20,10 @@ export async function listStories(query) {
   if (typeof query.q === "string" && query.q.trim() !== "") {
     where.title = { contains: query.q.trim() };
   }
-  if (query.published !== undefined) {
-    if (query.published !== "true" && query.published !== "false") {
-      throw new HttpError(400, "published must be true or false");
-    }
+  if (query.published === "true" || query.published === "false") {
     where.published = query.published === "true";
+  } else if (query.published !== undefined && query.published !== "") {
+    throw new HttpError(400, "published must be true or false");
   }
 
   const [data, total] = await Promise.all([
