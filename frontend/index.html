@@ -10,33 +10,31 @@
     <site-header></site-header>
 
     <main>
-        <header>
-            <h1>Story library</h1>
-            <p>Browse your interactive fiction stories.</p>
-            <a href="story-editor.html">Create a story</a>
-        </header>
+        <section class="story-results" aria-labelledby="stories-heading">
+            <header class="results-heading">
+                <div class="results-title">
+                    <p class="section-kicker">Your reading shelf</p>
+                    <h1 id="stories-heading">Stories</h1>
+                </div>
 
-        <section aria-labelledby="story-search-heading">
-            <h2 id="story-search-heading">Find a story</h2>
-            <form role="search">
-                <label for="story-search">Search stories</label>
-                <input id="story-search" name="q" type="search">
+                <form role="search" class="story-search">
+                    <label for="story-search">Search stories</label>
+                    <input id="story-search" name="q" type="search" placeholder="Title or summary">
 
-                <label for="publication-status">Publication status</label>
-                <select id="publication-status" name="published">
-                    <option value="">All stories</option>
-                    <option value="true">Published</option>
-                    <option value="false">Drafts</option>
-                </select>
+                    <label for="publication-status">Publication status</label>
+                    <select id="publication-status" name="published">
+                        <option value="">All stories</option>
+                        <option value="true">Published</option>
+                        <option value="false">Drafts</option>
+                    </select>
 
-                <button type="submit">Search</button>
-            </form>
-        </section>
+                    <button type="submit">Search</button>
+                </form>
 
-        <section aria-labelledby="stories-heading">
-            <h2 id="stories-heading">Stories</h2>
-            
-            <p id="stories-status" role="status">No stories to show yet.</p>
+                <a class="create-story-action" href="story-editor.html" aria-label="Create a story" title="Create a story"><span aria-hidden="true">+</span></a>
+            </header>
+
+            <p id="stories-status" role="status">Loading stories...</p>
             <ul id="stories-list" aria-describedby="stories-status"></ul>
         </section>
     </main>
