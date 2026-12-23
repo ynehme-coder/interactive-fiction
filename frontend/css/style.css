@@ -18,6 +18,7 @@
     --page-gutter: clamp(1rem, 4vw, 3rem);
     --radius: 0.75rem;
     --shadow-soft: 0 1rem 2.5rem rgb(58 35 10 / 8%);
+    --shadow-control: 0 0.35rem 1rem rgb(58 35 10 / 6%);
 }
 
 *,
@@ -37,7 +38,8 @@ body {
     flex-direction: column;
     margin: 0;
     background:
-        radial-gradient(ellipse at 92% 18%, rgb(91 158 154 / 10%), transparent 26rem),
+        linear-gradient(135deg, rgb(91 158 154 / 7%), transparent 22rem),
+        linear-gradient(315deg, rgb(238 233 193 / 30%), transparent 28rem),
         var(--paper);
     color: var(--ink);
     font-family: var(--font-body);
@@ -54,14 +56,19 @@ footer {
 
 main {
     flex: 1;
-    padding-block: clamp(2.5rem, 7vw, 6rem);
+    width: min(var(--content-width), calc(100% - 2 * var(--page-gutter)));
+    padding-block: clamp(2rem, 5vw, 4.5rem);
 }
 
 main > header {
     position: relative;
     overflow: hidden;
-    margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
-    padding: clamp(1.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 1.5rem 2.5rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    padding: clamp(1.5rem, 4.5vw, 3.25rem);
     border: 1px solid rgb(58 35 10 / 8%);
     border-left: clamp(0.35rem, 1vw, 0.65rem) solid var(--turquoise);
     border-radius: 0 var(--radius) var(--radius) 0;
@@ -69,6 +76,17 @@ main > header {
         linear-gradient(115deg, rgb(238 233 193 / 96%), rgb(238 233 193 / 75%)),
         var(--cream);
     box-shadow: var(--shadow-soft);
+}
+
+main > header h1,
+main > header p {
+    grid-column: 1;
+}
+
+main > header a {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
 }
 
 h1,
@@ -86,15 +104,15 @@ h2 {
 
 h1 {
     max-width: 16ch;
-    margin: 0 0 1rem;
-    font-size: clamp(2.35rem, 7vw, 5rem);
-    letter-spacing: -0.035em;
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.25rem, 6vw, 4.75rem);
+    letter-spacing: 0;
     text-wrap: balance;
 }
 
 h2 {
     margin: 0 0 1rem;
-    font-size: clamp(1.55rem, 3.5vw, 2.25rem);
+    font-size: clamp(1.45rem, 3.2vw, 2.1rem);
     text-wrap: balance;
 }
 
@@ -136,9 +154,10 @@ main > header a {
     min-height: 2.9rem;
     align-items: center;
     justify-content: center;
-    padding: 0.7rem 1.15rem;
+    gap: 0.5rem;
+    padding: 0.72rem 1.2rem;
     border: 2px solid var(--ink);
-    border-radius: var(--radius);
+    border-radius: calc(var(--radius) - 0.15rem);
     background: var(--ink);
     color: var(--paper);
     font-weight: 700;
@@ -146,38 +165,41 @@ main > header a {
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    box-shadow: var(--shadow-control);
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 button:hover,
 .button:hover,
 main > header a:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
     border-color: var(--turquoise-dark);
     background: var(--turquoise-dark);
     color: white;
+    box-shadow: 0 0.65rem 1.25rem rgb(40 109 105 / 16%);
 }
 
 section {
-    margin-block: clamp(2.5rem, 6vw, 4rem);
+    margin-block: clamp(2rem, 5vw, 3.5rem);
 }
 
 section > h2 {
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid rgb(91 158 154 / 38%);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgb(91 158 154 / 38%);
 }
 
 form {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     align-items: end;
-    gap: 0.65rem 1rem;
+    gap: 1rem;
     max-width: 58rem;
     padding: clamp(1rem, 3vw, 1.5rem);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
-    box-shadow: 0 0.5rem 1.5rem rgb(58 35 10 / 5%);
+    box-shadow: var(--shadow-control);
 }
 
 form[role="search"] {
@@ -204,11 +226,12 @@ textarea {
     width: 100%;
     min-width: 0;
     min-height: 2.9rem;
-    padding: 0.65rem 0.8rem;
+    padding: 0.7rem 0.85rem;
     border: 1px solid rgb(58 35 10 / 23%);
-    border-radius: calc(var(--radius) - 0.2rem);
+    border-radius: calc(var(--radius) - 0.25rem);
     background: white;
     color: var(--ink);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 textarea {
@@ -223,7 +246,11 @@ textarea::placeholder {
 
 input:focus,
 select:focus,
-textarea:focus,
+textarea:focus {
+    border-color: var(--turquoise-dark);
+    box-shadow: 0 0 0 3px rgb(91 158 154 / 22%);
+}
+
 button:focus-visible,
 a:focus-visible {
     outline: 3px solid var(--turquoise);
@@ -232,7 +259,8 @@ a:focus-visible {
 
 #stories-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    align-items: stretch;
     gap: clamp(1rem, 2.5vw, 1.5rem);
     padding: 0;
     list-style: none;
@@ -240,13 +268,30 @@ a:focus-visible {
 
 #stories-list > li {
     min-width: 0;
-    padding: clamp(1.1rem, 2.5vw, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    min-height: 15rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
     border: 1px solid var(--border);
-    border-top: 0.3rem solid var(--turquoise);
+    border-top: 0.35rem solid var(--turquoise);
     border-radius: 0 0 var(--radius) var(--radius);
     background: var(--surface);
-    box-shadow: 0 0.5rem 1.5rem rgb(58 35 10 / 5%);
+    box-shadow: var(--shadow-control);
     overflow-wrap: anywhere;
+}
+
+#stories-list > li h3 {
+    margin: 0;
+}
+
+#stories-list > li p {
+    margin: 0;
+}
+
+#stories-list > li a {
+    margin-top: auto;
 }
 
 .state {
@@ -263,7 +308,7 @@ a:focus-visible {
 }
 
 footer {
-    padding-block: 1.25rem;
+    padding-block: 1.5rem;
     border-top: 1px solid var(--border);
     color: #67553f;
     font-size: 0.9rem;
@@ -284,11 +329,24 @@ site-header {
 
 @media (max-width: 42rem) {
     main {
-        padding-block: 2rem 3rem;
+        padding-block: 1.75rem 2.5rem;
     }
 
     main > header {
-        margin-bottom: 2.5rem;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        margin-bottom: 2rem;
+    }
+
+    main > header h1,
+    main > header p,
+    main > header a {
+        grid-column: 1;
+    }
+
+    main > header a {
+        grid-row: auto;
+        justify-self: start;
     }
 
     form[role="search"] {
@@ -314,5 +372,39 @@ site-header {
 }
 
 [hidden] { display: none !important; }
+
 textarea { min-height: 8rem; }
-section { margin-top: 2rem; }
+
+#scene-list,
+#choices {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#scene-list > li,
+#choices > li {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-left: 0.35rem solid var(--sage);
+    border-radius: 0.45rem;
+    background: var(--surface);
+}
+
+#edit-only section,
+#choices-section,
+#delete-section {
+    margin-top: 2.25rem;
+}
+
+#editor-status:empty,
+#form-message:empty,
+#start-message:empty,
+#scene-message:empty,
+#publish-message:empty,
+#delete-message:empty {
+    min-height: 0;
+}
