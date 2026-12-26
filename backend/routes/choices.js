@@ -9,9 +9,13 @@ router.post("/scenes/:id/choices", async (req, res) => {
   res.status(201).json(choice);
 });
 
+router.patch("/choices/:id", async (req, res) => {
+  res.json(await choiceService.updateChoice(parseId(req.params.id), req.body));
+});
+
 router.delete("/choices/:id", async (req, res) => {
   await choiceService.deleteChoice(parseId(req.params.id));
-  res.status(204).end(); // 204 = success with no body
+  res.status(204).end();
 });
 
 export default router;
