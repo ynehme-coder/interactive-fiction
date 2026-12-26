@@ -4,91 +4,37 @@ class SiteHeader extends HTMLElement {
 
         this.attachShadow({ mode: "open" }).innerHTML = `
             <style>
-                :host {
-                    display: block;
-                    border-bottom: 4px solid var(--header-accent, #5b9e9a);
-                    background: var(--header-background, #3a230a);
-                    color: var(--header-foreground, #fbf8e9);
+                :host { display: block; background: #3a230a; color: #eee9c1; }
+                /* three-colour band, like the stripes on a butterfly wing */
+                :host::after {
+                    content: ""; display: block; height: 16px;
+                    background: linear-gradient(#a4530c 0 8px, #eee9c1 8px 11px, #8da28c 11px);
                 }
-
                 .bar {
-                    width: min(var(--header-content-width, 72rem), calc(100% - 2 * var(--header-gutter, 1.5rem)));
-                    min-height: 5rem;
-                    margin-inline: auto;
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 1.25rem 2rem;
+                    width: min(var(--header-content-width, 68rem), calc(100% - 2 * var(--header-gutter, 1.5rem)));
+                    margin-inline: auto; padding-block: 0.75rem; min-height: 5.25rem;
+                    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem;
                 }
-
-                a {
-                    color: inherit;
-                    font-family: "Bowlby One SC", Impact, sans-serif;
-                    font-size: clamp(1rem, 2.5vw, 1.3rem);
-                    line-height: 1.2;
-                    text-decoration: none;
-                }
-
-                .brand {
-                    flex: 0 1 auto;
-                    color: #eee9c1;
-                }
-
-                nav ul {
-                    display: flex;
-                    flex-wrap: wrap;
-                    justify-content: flex-end;
-                    gap: 0.35rem;
-                    margin: 0;
-                    padding: 0;
-                    list-style: none;
-                }
-
-                nav a {
-                    display: block;
-                    padding: 0.55rem 0.85rem;
-                    border: 1px solid transparent;
-                    border-radius: 0.55rem;
-                    font-family: "DM Sans", sans-serif;
-                    font-size: 0.95rem;
-                    font-weight: 700;
-                    transition: background-color 160ms ease, color 160ms ease;
-                }
-
-                nav a:hover,
-                nav a[aria-current="page"] {
-                    background: var(--header-accent, #5b9e9a);
-                    color: #20180e;
-                }
-
-                a:focus-visible {
-                    outline: 3px solid #eee9c1;
-                    outline-offset: 3px;
-                }
-
-                @media (max-width: 38rem) {
-                    .bar {
-                        align-items: flex-start;
-                        flex-direction: column;
-                        gap: 0.4rem;
-                        padding-block: 0.85rem;
-                    }
-
-                    nav ul {
-                        justify-content: flex-start;
-                    }
-
-                    nav a {
-                        padding: 0.45rem 0.7rem;
-                    }
-                }
-
-                @media (prefers-reduced-motion: reduce) {
-                    nav a { transition: none; }
-                }
+                a { color: inherit; font-family: "Sniglet", "Comic Sans MS", cursive; text-decoration: none; }
+                .brand { display: flex; align-items: center; gap: 0.7rem; font-size: clamp(1.35rem, 4vw, 1.8rem); font-weight: 800; }
+                .brand svg { width: 3.2rem; height: 3.2rem; flex: none; rotate: -6deg; }
+                .brand:hover svg { rotate: 4deg; }
+                ul { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+                nav a { display: block; padding: 0.45rem 1.1rem; border: 2px solid #eee9c1; border-radius: 2rem; font-size: 1.05rem; }
+                nav a:hover { background: #8da28c; color: #3a230a; }
+                nav a[aria-current="page"] { background: #eee9c1; color: #3a230a; box-shadow: 0 4px 0 #a4530c; }
+                a:focus-visible { outline: 3px dashed #eee9c1; outline-offset: 4px; }
+                @media (prefers-reduced-motion: reduce) { .brand svg { rotate: none; } }
             </style>
             <header class="bar">
-                <a class="brand" href="./index.html">Interactive Fiction</a>
+                <a class="brand" href="./index.html">
+                    <svg viewBox="0 0 48 48" aria-hidden="true" stroke="#eee9c1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+                        <path fill="#a4530c" d="M3 12v28q12-4 21 2 9-6 21-2V12z"/>
+                        <path fill="#fffdf0" stroke="#3a230a" stroke-width="1.5" d="M24 12Q17 5 7 8v27q10-2 17 3 7-5 17-3V8q-10-3-17 4z"/>
+                        <path fill="none" stroke="#3a230a" stroke-width="1.8" d="M24 12v26M11 15q5-1 9 2M11 22q5-1 9 2M28 17q4-3 9-2M28 24q4-3 9-2"/>
+                    </svg>
+                    <span>Interactive Fiction</span>
+                </a>
                 <nav aria-label="Main navigation">
                     <ul>
                         <li><a href="./index.html" ${currentPage === "index.html" ? 'aria-current="page"' : ""}>Stories</a></li>

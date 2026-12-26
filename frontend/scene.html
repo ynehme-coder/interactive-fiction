@@ -1,49 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scene | Interactive Fiction</title>
-    <link rel="stylesheet" href="./css/style.css">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Scene | Interactive Fiction</title>
+	<link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    <site-header></site-header>
+	<site-header></site-header>
 
-    <main>
-        <p><a id="back-link" href="index.html">Back to stories</a></p>
-        <h1 id="page-title">Scene</h1>
-        <div id="scene-status" role="status"></div>
+	<main class="editor scene-page">
+		<p class="crumb"><a id="back-link" href="index.html">Back to stories</a></p>
+		<h1 id="page-title">Scene</h1>
+		<div id="scene-status" role="status"></div>
 
-        <form id="scene-form" hidden>
-            <p>
-                <label for="title">Title</label><br>
-                <input id="title" name="title" required maxlength="100">
-            </p>
-            <p>
-                <label for="body">Scene text</label><br>
-                <textarea id="body" name="body" required maxlength="5000"></textarea>
-            </p>
-            <p>
-                <label><input type="checkbox" name="isEnding"> This scene is an ending</label>
-            </p>
-            <button type="submit" id="save-button">Save changes</button>
-        </form>
-        <div id="form-message" aria-live="polite"></div>
+		<div class="workspace">
+			<div class="details">
+				<form id="scene-form" hidden>
+					<p>
+						<label for="title">Title</label>
+						<input id="title" name="title" required maxlength="100">
+					</p>
+					<p>
+						<label for="body">Scene text</label>
+						<textarea id="body" name="body" required maxlength="5000"></textarea>
+					</p>
+					<p><label><input type="checkbox" name="isEnding"> This scene is an ending</label></p>
+					<button type="submit" id="save-button">Save changes</button>
+				</form>
+				<div id="form-message" aria-live="polite"></div>
+			</div>
 
-        <section id="choices-section" aria-labelledby="choices-heading" hidden>
-            <h2 id="choices-heading">Choices leaving this scene</h2>
-            <ul id="choices"></ul>
-            <p id="choices-hint"></p>
-        </section>
+			<div class="details">
+				<section id="choices-section" aria-labelledby="choices-heading" hidden>
+					<h2 id="choices-heading">Choices leaving this scene</h2>
+					<ul id="choices"></ul>
+					<p id="choices-hint"></p>
 
-        <section id="delete-section" aria-labelledby="delete-heading" hidden>
-            <h2 id="delete-heading">Delete</h2>
-            <button type="button" id="delete-button">Delete this scene</button>
-            <div id="delete-message" aria-live="polite"></div>
-        </section>
-    </main>
+					<!-- Kevin remove "disabled" here -->
+					<form id="choice-form">
+						<fieldset disabled>
+							<legend>Add a choice (coming soon)</legend>
+							<label for="choice-text">Choice text</label>
+							<input id="choice-text" name="text" required>
+							<label for="choice-target">Leads to</label>
+							<select id="choice-target" name="toSceneId" required></select>
+							<button type="submit">Add choice</button>
+						</fieldset>
+					</form>
+					<div id="choice-message" aria-live="polite"></div>
+				</section>
 
-    <script type="module" src="./js/header.js"></script>
-    <script type="module" src="./js/pages/scene.js"></script>
+				<section id="delete-section" class="danger" aria-label="Delete scene" hidden>
+					<button type="button" id="delete-button">Delete this scene</button>
+					<div id="delete-message" aria-live="polite"></div>
+				</section>
+			</div>
+		</div>
+	</main>
+
+	<script type="module" src="./js/header.js"></script>
+	<script type="module" src="./js/pages/scene.js"></script>
+	<script type="module" src="./js/pages/choices.js"></script>
 </body>
 </html>
