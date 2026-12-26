@@ -1,10 +1,18 @@
 import { listStories } from "../storyApi.js";
 
+const PER_PAGE = 6; // the server caps perPage at 50 whatever the client asks
+
 const form = document.querySelector('form[role="search"]');
 const searchInput = document.querySelector("#story-search");
 const statusSelect = document.querySelector("#publication-status");
 const storiesList = document.querySelector("#stories-list");
 const storiesStatus = document.querySelector("#stories-status");
+const pagination = document.querySelector("#pagination");
+const prevButton = document.querySelector("#prev-page");
+const nextButton = document.querySelector("#next-page");
+const pageInfo = document.querySelector("#page-info");
+
+let page = 1;
 
 function buildStory(story) {
     const item = document.createElement("li");
@@ -49,18 +57,36 @@ function buildStory(story) {
 
 async function loadStories() {
     storiesList.replaceChildren();
+    pagination.hidden = true;
     storiesStatus.textContent = "Loading stories…"; // state 1: in flight
 
-    const params = {};
+    const params = { page, perPage: PER_PAGE };
     if (searchInput.value.trim()) params.q = searchInput.value.trim();
     if (statusSelect.value) params.published = statusSelect.value;
 
     try {
         const result = await listStories(params);
+
+        // The page we asked for no longer exists (stories were deleted): jump to the last one
+        if (result.data.length === 0 && page > 1 && result.totalPages > 0) {
+            page = result.totalPages;
+            return loadStories();
+        }
+
         storiesList.replaceChildren(...result.data.map(buildStory));
-        storiesStatus.textContent = result.data.length
-            ? `Showing ${result.data.length} of ${result.total} stories.` // state 2: result
-            : "No stories match your search.";
+
+        if (result.data.length === 0) {
+            storiesStatus.textContent = "No stories match your search."; // state 2: empty result
+        } else {
+            const first = (result.page - 1) * result.perPage + 1;
+            const last = first + result.data.length - 1;
+            storiesStatus.textContent = `Showing ${first}-${last} of ${result.total} stories.`;
+        }
+
+        pageInfo.textContent = `Page ${result.page} of ${result.totalPages}`;
+        prevButton.disabled = result.page <= 1;
+        nextButton.disabled = result.page >= result.totalPages;
+        pagination.hidden = result.totalPages <= 1;
     } catch (error) {
         console.error(error);
         storiesStatus.textContent = `Could not load stories: ${error.message}`; // state 3: failure
@@ -69,8 +95,20 @@ async function loadStories() {
 
 form.addEventListener("submit", (event) => {
     event.preventDefault();
+    page = 1; // a new search starts at page 1
     loadStories();
 });
-statusSelect.addEventListener("change", loadStories);
+statusSelect.addEventListener("change", () => {
+    page = 1;
+    loadStories();
+});
+prevButton.addEventListener("click", () => {
+    page -= 1;
+    loadStories();
+});
+nextButton.addEventListener("click", () => {
+    page += 1;
+    loadStories();
+});
 
 loadStories();

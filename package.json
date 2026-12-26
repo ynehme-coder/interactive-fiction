@@ -6,7 +6,8 @@
   "scripts": {
   "start": "node backend/server.js",
   "setup": "prisma generate && prisma migrate deploy && node backend/seed.js",
-  "seed": "node backend/seed.js"
+  "seed": "node backend/seed.js",
+  "test": "node --test \"backend/tests/**/*.test.js\""
 },
   "repository": {
     "type": "git",
