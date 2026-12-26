@@ -159,4 +159,7 @@ vite.config.ts.timestamp-*
 # Prisma files
 *.db
 *.db-journal
-generated/
+generated
+
+# text files
+*.txt
