@@ -1,4 +1,4 @@
-import { getScene, updateScene, deleteScene, listScenes } from "../storyApi.js";
+import { getScene, updateScene, deleteScene } from "../storyApi.js";
 import { setMessage, formatError } from "../ui.js";
 
 const params = new URLSearchParams(location.search);
@@ -11,15 +11,13 @@ const form = document.querySelector("#scene-form");
 const saveButton = document.querySelector("#save-button");
 const formMessage = document.querySelector("#form-message");
 const choicesSection = document.querySelector("#choices-section");
-const choicesList = document.querySelector("#choices");
-const choicesHint = document.querySelector("#choices-hint");
 const deleteSection = document.querySelector("#delete-section");
 const deleteButton = document.querySelector("#delete-button");
 const deleteMessage = document.querySelector("#delete-message");
 
 let currentStoryId = null;
 
-function renderScene(scene, siblings) {
+function renderScene(scene) {
   currentStoryId = scene.storyId;
   document.title = `${scene.title} | Interactive Fiction`;
   pageTitle.textContent = scene.title;
@@ -30,25 +28,7 @@ function renderScene(scene, siblings) {
   form.elements.body.value = scene.body;
   form.elements.isEnding.checked = scene.isEnding;
 
-  // Choices leaving this scene, with the title of each target
-  const titles = new Map(siblings.map((s) => [s.id, s.title]));
-  if (scene.choices.length === 0) {
-    choicesList.replaceChildren();
-    choicesHint.textContent = scene.isEnding
-      ? "This scene is an ending, so it needs no choices."
-      : "No choices yet. A scene needs at least one choice, or must be marked as an ending, before the story can be published.";
-  } else {
-    choicesHint.textContent = "";
-    choicesList.replaceChildren(
-      ...scene.choices.map((choice) => {
-        const li = document.createElement("li");
-        const target = titles.get(choice.toSceneId) ?? `scene ${choice.toSceneId}`;
-        li.textContent = `${choice.text} → ${target}`;
-        return li;
-      })
-    );
-  }
-
+  // The choices list and the add-choice form are handled by choices.js
   form.hidden = false;
   choicesSection.hidden = false;
   deleteSection.hidden = false;
@@ -57,9 +37,7 @@ function renderScene(scene, siblings) {
 async function loadScene() {
   setMessage(statusEl, "Loading scene…", "loading");
   try {
-    const scene = await getScene(sceneId);
-    const siblings = await listScenes(scene.storyId);
-    renderScene(scene, siblings);
+    renderScene(await getScene(sceneId));
     setMessage(statusEl, "");
   } catch (error) {
     form.hidden = true;
@@ -81,7 +59,9 @@ form.addEventListener("submit", async (event) => {
     });
     pageTitle.textContent = updated.title;
     setMessage(formMessage, "Saved.");
-    await loadScene(); // refreshes the hint about choices and endings
+    await loadScene();
+    // Tell choices.js: the "ending" flag may have changed, so its hint and list need a refresh
+    document.dispatchEvent(new CustomEvent("scene:saved"));
   } catch (error) {
     setMessage(formMessage, formatError(error), "error");
   } finally {
