@@ -39,7 +39,7 @@ describe("Rule 2: a move must be legal", () => {
       prisma.choice.create({ data: { text, fromSceneId: from.id, toSceneId: to.id } });
 
     // Story A: a1 -> a2 -> a3
-    const storyA = await prisma.story.create({ data: { title: "Story A" } });
+    const storyA = await prisma.story.create({ data: { title: "Story A", published: true } });
     scenes.a1 = await makeScene(storyA.id, "A1");
     scenes.a2 = await makeScene(storyA.id, "A2");
     scenes.a3 = await makeScene(storyA.id, "A3");
@@ -48,7 +48,7 @@ describe("Rule 2: a move must be legal", () => {
     await prisma.story.update({ where: { id: storyA.id }, data: { startSceneId: scenes.a1.id } });
 
     // Story B: b1 -> b2 (a different story)
-    const storyB = await prisma.story.create({ data: { title: "Story B" } });
+    const storyB = await prisma.story.create({ data: { title: "Story B", published: true } });
     scenes.b1 = await makeScene(storyB.id, "B1");
     scenes.b2 = await makeScene(storyB.id, "B2");
     choices.cB = await makeChoice("to B2", scenes.b1, scenes.b2);

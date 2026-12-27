@@ -9,7 +9,7 @@ const MAX_PER_PAGE = 50;
 // Query values arrive as strings (or undefined). Convert safely.
 function toPositiveInt(value, fallback) {
   const n = Number(value);
-  return Number.isInteger(n) && n > 0 ? n : fallback;
+  return Number.isSafeInteger(n) && n > 0 ? n : fallback;
 }
 
 export async function listStories(query) {
@@ -77,7 +77,7 @@ export async function updateStory(id, body) {
       data.startSceneId = null;
     } else {
       const sceneId = Number(body.startSceneId);
-      if (!Number.isInteger(sceneId) || sceneId <= 0) {
+      if (!Number.isSafeInteger(sceneId) || sceneId <= 0) {
         throw new HttpError(400, "validation failed", {
           startSceneId: "must be a scene id or null",
         });
