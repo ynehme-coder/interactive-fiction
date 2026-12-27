@@ -1,6 +1,7 @@
 import { prisma } from "../db.js";
 import { HttpError } from "../utils/HttpError.js";
 import { checkString, throwIfErrors } from "../utils/validators.js";
+import { validateStoryGraph, isPublishable } from "./graphValidator.js";
 
 const DEFAULT_PER_PAGE = 10;
 const MAX_PER_PAGE = 50;
@@ -105,6 +106,28 @@ export async function deleteStory(id) {
 }
 
 export async function publishStory(id) {
-  // TODO (Rule 3): validate the graph here before publishing
+  const story = await prisma.story.findUnique({
+    where: { id },
+    include: {
+      scenes: { select: { id: true, title: true, isEnding: true }, orderBy: { id: "asc" } },
+    },
+  });
+  if (!story) throw new HttpError(404, "story not found");
+
+  const choices = await prisma.choice.findMany({
+    where: { fromScene: { storyId: id } },
+    select: { fromSceneId: true, toSceneId: true },
+  });
+
+  // RULE 3: refuse to publish a broken graph, and say exactly what is wrong
+  const result = validateStoryGraph({
+    scenes: story.scenes,
+    choices,
+    startSceneId: story.startSceneId,
+  });
+  if (!isPublishable(result)) {
+    throw new HttpError(409, "this story cannot be published", result);
+  }
+
   return prisma.story.update({ where: { id }, data: { published: true } });
 }
