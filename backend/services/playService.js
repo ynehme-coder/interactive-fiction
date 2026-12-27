@@ -37,7 +37,7 @@ export async function getPlay(id) {
 export async function startPlay(body) {
   const raw = body?.storyId;
   const storyId = typeof raw === "string" && raw.trim() !== "" ? Number(raw) : raw;
-  if (!Number.isInteger(storyId) || storyId <= 0) {
+  if (!Number.isSafeInteger(storyId) || storyId <= 0) {
     throw new HttpError(400, "validation failed", { storyId: "is required and must be a story id" });
   }
 
@@ -59,7 +59,7 @@ export async function makeMove(playId, body) {
   // 1) The only input we accept is a choice id (400 if it is not one)
   const raw = body?.choiceId;
   const choiceId = typeof raw === "string" && raw.trim() !== "" ? Number(raw) : raw;
-  if (!Number.isInteger(choiceId) || choiceId <= 0) {
+  if (!Number.isSafeInteger(choiceId) || choiceId <= 0) {
     throw new HttpError(400, "validation failed", { choiceId: "is required and must be a choice id" });
   }
 

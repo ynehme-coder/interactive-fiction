@@ -7,7 +7,7 @@ import { assertSameStory } from "./choiceRules.js";
 // Returns a positive integer, or null if it is not one.
 function parseSceneId(raw) {
   const value = typeof raw === "string" && raw.trim() !== "" ? Number(raw) : raw;
-  return Number.isInteger(value) && value > 0 ? value : null;
+  return Number.isSafeInteger(value) && value > 0 ? value : null;
 }
 
 export async function createChoice(fromSceneId, body) {

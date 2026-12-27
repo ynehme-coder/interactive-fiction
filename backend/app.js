@@ -10,6 +10,12 @@ const app = express();
 
 app.use(express.json());
 
+// Express 5 leaves req.body undefined when a request has no body: treat it as empty
+app.use((req, res, next) => {
+  req.body ??= {};
+  next();
+});
+
 app.use(express.static("frontend"));
 
 app.get("/api/health", (req, res) => {
