@@ -1,16 +1,7 @@
 import { prisma } from "../db.js";
 import { HttpError } from "../utils/HttpError.js";
 import { checkString, throwIfErrors } from "../utils/validators.js";
-
-// RULE 1: a choice stays inside its story.
-// Its own small function so it can be unit-tested and reused by create and update.
-export function assertSameStory(fromScene, toScene) {
-  if (toScene.storyId !== fromScene.storyId) {
-    throw new HttpError(400, "a choice must lead to a scene of the same story", {
-      toSceneId: "belongs to a different story",
-    });
-  }
-}
+import { assertSameStory } from "./choiceRules.js";
 
 // toSceneId may arrive as a number or a numeric string (from a form select).
 // Returns a positive integer, or null if it is not one.
