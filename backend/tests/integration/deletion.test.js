@@ -17,7 +17,7 @@ describe("Deleting records (cascade decisions)", () => {
 
   // A fresh story each time: s1 (start) -> s2 -> s3 -> s1
   async function buildStory() {
-    const story = await prisma.story.create({ data: { title: "T" } });
+    const story = await prisma.story.create({ data: { title: "T", published: true } });
     const make = (title) => prisma.scene.create({ data: { storyId: story.id, title, body: "x" } });
     const [s1, s2, s3] = [await make("S1"), await make("S2"), await make("S3")];
     const link = (a, b) =>

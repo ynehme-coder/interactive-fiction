@@ -43,6 +43,7 @@ export async function startPlay(body) {
 
   const story = await prisma.story.findUnique({ where: { id: storyId } });
   if (!story) throw new HttpError(404, "story not found");
+  if (!story.published) throw new HttpError(409, "this story is not published yet");
   if (story.startSceneId === null) {
     throw new HttpError(409, "this story has no start scene");
   }

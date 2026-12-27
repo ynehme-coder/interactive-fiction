@@ -121,7 +121,8 @@ If there is no start scene, `noStartScene` is true and `unreachable` is empty.
 Why an illegal move is 409 and not 400: the request is perfectly formed and the choice exists. What's wrong is that it conflicts with where this playthrough currently is.
 
 ## Decisions to confirm
-- Any story can be played, published or not (authors must test before publishing).
+- Only published stories can be played. Authors playtest by publishing, which
+  Rule 3 only allows for a story that holds together.
 - Editing a published story is allowed; it is not re-validated automatically.
 - A `choiceId` that doesn't exist is 404; one that exists but doesn't leave the current scene is 409.
 - `perPage` above 50 is silently capped at 50.
